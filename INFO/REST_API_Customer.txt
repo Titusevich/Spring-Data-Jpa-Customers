@@ -1,0 +1,168 @@
+
+REST API Customer
+---------------------
+
+Postman для тесту REST API
+https://www.postman.com/
+
+Для здійснення кожного запиту, натискаємо Send .
+Якщо REST-запит має тіло, необхідно налаштування
+в Postman: Body > raw > JSON.
+
+
+(1) Отримання даних
+
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+Даних, поки, немає.
+
+
+(2) Створення даних
+
+POST
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+Виконуємо окремі запити
+
+{
+    "firstName": "Natalia",
+    "lastName": "Fasolia",
+    "location": "Vinnitsa",
+    "nickname": "natali4ka",
+    "phone": "0680030228"
+}
+
+{
+    "firstName": "Tatiana",
+    "lastName": "Ursulian",
+    "location": "Verhni Petrivtsi, Chernivtsi region",
+    "nickname": "tatianaursul",
+    "phone": "0960677228"
+}
+
+{
+    "firstName": "Oksana",
+    "lastName": "Kravchuk",
+    "location": "Lypyny, Volyn region",
+    "nickname": "oksana_kravch",
+    "phone": "0509781228"
+}
+
+{
+    "firstName": "Viktoria",
+    "lastName": "Kolyhan",
+    "nickInstagram": "viktoriakolykhan",
+    "location": "Popylni, Zhytomir region",
+    "phone": "0674100228"
+}
+
+{
+    "firstName": "Tatiana",
+    "lastName": "Kasrashvili",
+    "nickname": "kasrashvili",
+    "location": "Sahnovshina, Kharkiv region",
+    "phone": "0964018228"
+}
+
+
+Перевіремо через MySQL Workbench.
+
+
+(3) Отримання всіх даних
+
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+
+(4) Отримання даних за id
+
+За існуючим id
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/4
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+За НЕ існуючим id
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/9
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+
+(5) Оновлення даних за id
+
+PUT
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/1
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+{
+    "firstName": "Natalia",
+    "lastName": "Fasolia",
+    "nickInstagram": "natalishe444ka",
+    "location": "Vinnitsa",
+    "phone": "0680030729"
+}
+
+PUT
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/2
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+{
+    "firstName": "Tatiana",
+    "lastName": "Ursulian",
+    "nickInstagram": "tatianaursul",
+    "location": "Verhni Petrivtsi, Chernivtsi region",
+    "phone": "0960677228"
+}
+
+Перевіремо через MySQL Workbench та REST-запит за відповідним id.
+Можемо також спробувати оновлення за НЕ існуючим id.
+
+(6) Отримання даних за firstName
+
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/first-name/Tatiana
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/first-name/Viktoria
+Відсутнє
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/first-name/Emilia
+
+(7) Отримання даних за lastName
+
+    GET
+    http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/last-name/Kravchuk
+    http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/last-name/Ursulian
+    Відсутнє
+    http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/last-name/Targarien
+
+
+(8) Отримання даних за location
+
+    GET
+    http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/find-by-location/Verhni Petrivtsi, Chernivtsi region
+    http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/find-by-location/Vinnitsa
+    Відсутнє
+    http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/find-by-location/Zhytomir
+
+
+(9) Отримання останього запису
+
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/last-entity
+
+(10) Видалення даних за id
+
+DELETE
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/customers/4
+http://localhost:8080/Spring-Data-Jpa-Customers-1.0-SNAPSHOT/api/v1/customers
+
+
+Перевіремо через MySQL Workbench та REST-запит отримання всіх даних.
+Можемо також спробувати видалення за НЕ існуючим id.
+

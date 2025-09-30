@@ -1,0 +1,230 @@
+@startuml
+interface org.example.app.service.BaseService {
+~ T create(S)
+~ Optional<List<T>> getAll()
+~ T getById(Long)
+~ T updateById(Long,S)
+~ boolean deleteById(Long)
+}
+
+class org.example.app.dto.CustomerDtoGetByIdResponse {
+- int statusCode
+- String reasonPhrase
+- boolean success
+- String message
+- Customer customer
+- {static} String SUCCESS_MESSAGE
+- {static} String FAILURE_MESSAGE
++ {static} CustomerDtoGetByIdResponse of(Long,boolean,Customer)
++ String message()
++ int statusCode()
++ String reasonPhrase()
++ Customer customer()
++ boolean success()
+}
+
+
+class org.example.app.dto.CustomerDtoGetListResponse {
+- int statusCode
+- String reasonPhrase
+- boolean success
+- String message
+- List<Customer> list
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} CustomerDtoGetListResponse of(boolean,List<Customer>)
++ List<Customer> list()
++ String message()
++ int statusCode()
++ String reasonPhrase()
++ boolean success()
+}
+
+
+class org.example.app.config.WebConfig {
++ void addResourceHandlers(ResourceHandlerRegistry)
+}
+
+interface org.example.app.service.customer.CustomerService {
+~ Customer create(CustomerDtoRequest)
+~ Optional<List<Customer>> getAll()
+~ Customer getById(Long)
+~ Customer updateById(Long,CustomerDtoRequest)
+~ boolean deleteById(Long)
+~ List<Customer> findByFirstName(String)
+~ List<Customer> findByLastName(String)
+~ List<Customer> findByLocation(String)
+~ Customer findFirstByOrderByIdDesc()
+}
+
+class org.example.app.dto.CustomerDtoRequest {
+- Long id
+- String firstName
+- String lastName
+- String location
+- String nickname
+- String phone
++ String lastName()
++ String firstName()
++ String phone()
++ String location()
++ String nickname()
++ Long id()
+}
+
+
+class org.example.app.dto.CustomerDtoUpdateResponse {
+- int statusCode
+- String reasonPhrase
+- boolean success
+- String message
+- Customer customerUpdated
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} CustomerDtoUpdateResponse of(Long,boolean,Customer)
++ String message()
++ int statusCode()
++ Customer customerUpdated()
++ String reasonPhrase()
++ boolean success()
+}
+
+
+class org.example.app.config.AppContext {
+- Environment env
++ PlatformTransactionManager transactionManager()
++ LocalContainerEntityManagerFactoryBean entityManagerFactory()
++ DataSource dataSource()
+~ Properties properties()
+}
+
+
+class org.example.app.entity.Customer {
+- Long id
+- String firstName
+- String lastName
+- String location
+- String nickname
+- String phone
++ Long getId()
++ void setId(Long)
++ String getFirstName()
++ void setFirstName(String)
++ String getLastName()
++ void setLastName(String)
++ String getLocation()
++ void setLocation(String)
++ String getNickname()
++ void setNickname(String)
++ String getPhone()
++ void setPhone(String)
++ boolean equals(Object)
++ int hashCode()
++ String toString()
+}
+
+
+class org.example.app.config.AppInitializer {
+# Class<?>[] getRootConfigClasses()
+# Class<?>[] getServletConfigClasses()
+# String[] getServletMappings()
+}
+
+class org.example.app.service.customer.CustomerServiceImpl {
+- CustomerMapper mapper
+- CustomerRepository repository
++ Customer create(CustomerDtoRequest)
++ Optional<List<Customer>> getAll()
++ Customer getById(Long)
++ Customer updateById(Long,CustomerDtoRequest)
++ boolean deleteById(Long)
++ List<Customer> findByFirstName(String)
++ List<Customer> findByLastName(String)
++ List<Customer> findByLocation(String)
++ Customer findFirstByOrderByIdDesc()
+}
+
+
+class org.example.app.controller.CustomerController {
+- CustomerService service
++ ResponseEntity<CustomerDtoCreateResponse> createCustomer(CustomerDtoRequest)
++ ResponseEntity<CustomerDtoGetListResponse> getAllCustomers()
++ ResponseEntity<CustomerDtoGetByIdResponse> getCustomerById(Long)
++ ResponseEntity<CustomerDtoUpdateResponse> updateCustomerById(Long,CustomerDtoRequest)
++ ResponseEntity<CustomerDtoDeleteResponse> deleteCustomerById(Long)
++ ResponseEntity<CustomerDtoGetListResponse> getByFirstName(String)
++ ResponseEntity<CustomerDtoGetListResponse> getByLastName(String)
++ ResponseEntity<CustomerDtoGetListResponse> getByLocation(String)
++ ResponseEntity<CustomerDtoGetLastEntityResponse> getLastEntity()
+}
+
+
+class org.example.app.dto.CustomerDtoCreateResponse {
+- int statusCode
+- String reasonPhrase
+- boolean success
+- String message
+- Customer customer
+- {static} String SUCCESS_MESSAGE
+- {static} String FAILURE_MESSAGE
++ {static} CustomerDtoCreateResponse of(boolean,Customer)
++ String message()
++ int statusCode()
++ String reasonPhrase()
++ Customer customer()
++ boolean success()
+}
+
+
+interface org.example.app.repository.CustomerRepository {
+~ Optional<List<Customer>> findByFirstName(String)
+~ Optional<List<Customer>> findByLastName(String)
+~ Optional<List<Customer>> findByLocation(String)
+~ Optional<Customer> findFirstByOrderByIdDesc()
+}
+
+class org.example.app.dto.CustomerDtoDeleteResponse {
+- int statusCode
+- String reasonPhrase
+- boolean success
+- String message
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} CustomerDtoDeleteResponse of(Long,boolean)
++ String message()
++ int statusCode()
++ String reasonPhrase()
++ boolean success()
+}
+
+
+class org.example.app.dto.CustomerDtoGetLastEntityResponse {
+- int statusCode
+- String reasonPhrase
+- boolean success
+- String message
+- Customer customer
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} CustomerDtoGetLastEntityResponse of(boolean,Customer)
++ String message()
++ int statusCode()
++ String reasonPhrase()
++ Customer customer()
++ boolean success()
+}
+
+
+class org.example.app.entity.CustomerMapper {
++ Customer dtoCreateToEntity(CustomerDtoRequest)
++ Customer dtoUpdateToEntity(Long,CustomerDtoRequest,Customer)
+}
+
+
+
+org.springframework.web.servlet.config.annotation.WebMvcConfigurer <|.. org.example.app.config.WebConfig
+org.example.app.service.BaseService <|-- org.example.app.service.customer.CustomerService
+org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer <|-- org.example.app.config.AppInitializer
+org.example.app.service.customer.CustomerService <|.. org.example.app.service.customer.CustomerServiceImpl
+org.springframework.data.jpa.repository.JpaRepository <|-- org.example.app.repository.CustomerRepository
+@enduml
